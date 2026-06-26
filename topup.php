@@ -1,5 +1,4 @@
 <?php
-// topup.php
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *'); 
@@ -12,17 +11,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 require_once 'koneksi.php';
+require_once 'auth_helper.php';
 
 $json = file_get_contents('php://input');
 $data = json_decode($json, true);
 if (!$data) $data = $_POST;
 
-if (!isset($data['user_id']) || !isset($data['amount'])) {
-    echo json_encode(['success' => false, 'message' => 'Parameter tidak lengkap (user_id, amount)']);
+if (!isset($data['amount'])) {
+    echo json_encode(['success' => false, 'message' => 'Parameter tidak lengkap (amount)']);
     exit();
 }
 
-$user_id = $data['user_id'];
+$user_id = validate_token($pdo);
 $amount = (float) $data['amount'];
 
 if ($amount <= 0) {
