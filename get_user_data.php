@@ -1,5 +1,4 @@
 <?php
-// get_user_data.php
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *'); 
