@@ -36,6 +36,10 @@ try {
     if ($user) {
         // Verifikasi PIN
         if (password_verify($pin, $user['pin'])) {
+            $token = bin2hex(random_bytes(32));
+            $update_stmt = $pdo->prepare("UPDATE users SET token = ? WHERE id = ?");
+            $update_stmt->execute([$token, $user['id']]);
+
             echo json_encode([
                 'success' => true,
                 'message' => 'Login berhasil',
@@ -43,7 +47,8 @@ try {
                     'id' => $user['id'],
                     'nama' => $user['nama'],
                     'email' => $user['email'],
-                    'saldo' => (float)$user['saldo']
+                    'saldo' => (float)$user['saldo'],
+                    'token' => $token
                 ]
             ]);
         } else {
