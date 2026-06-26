@@ -7,20 +7,9 @@ header('Access-Control-Allow-Methods: GET, POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once 'koneksi.php';
+require_once 'auth_helper.php';
 
-$user_id = isset($_GET['user_id']) ? $_GET['user_id'] : null;
-
-if (!$user_id) {
-    $json = file_get_contents('php://input');
-    $data = json_decode($json, true);
-    if (!$data) $data = $_POST;
-    if (isset($data['user_id'])) $user_id = $data['user_id'];
-}
-
-if (!$user_id) {
-    echo json_encode(['success' => false, 'message' => 'Parameter user_id diperlukan']);
-    exit();
-}
+$user_id = validate_token($pdo);
 
 try {
     $stmt = $pdo->prepare("SELECT id, nama, email, saldo FROM users WHERE id = ?");
