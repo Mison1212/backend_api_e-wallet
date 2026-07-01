@@ -1,4 +1,5 @@
 <?php
+
 function validate_token($pdo) {
     $auth_header = null;
 
