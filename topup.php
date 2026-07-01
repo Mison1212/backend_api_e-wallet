@@ -1,15 +1,17 @@
 <?php
 
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *'); 
-header('Access-Control-Allow-Methods: POST');
-header('Access-Control-Allow-Headers: Content-Type');
+
+require_once 'cors.php';
+require_once 'koneksi.php';
+require_once 'auth_helper.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
     exit();
 }
 
+
+require_once 'cors.php';
 require_once 'koneksi.php';
 require_once 'auth_helper.php';
 
