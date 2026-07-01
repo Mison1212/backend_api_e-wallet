@@ -1,10 +1,13 @@
 <?php
 
+
+
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *'); 
 header('Access-Control-Allow-Methods: GET, POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
+require_once 'cors.php';
 require_once 'koneksi.php';
 require_once 'auth_helper.php';
 
